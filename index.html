@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KartMeto – Don’t Order Alone</title>
+<meta name="description" content="Pool your Blinkit, Zepto, Instamart and Zomato orders with mates on your floor. Split the delivery fee, pay upfront on UPI, collect with a 4-digit PIN."><meta property="og:type" content="website"><meta property="og:title" content="KartMeto: Don't order alone"><meta property="og:description" content="Your mates are your backup. Pool hostel orders, split the delivery fee, collect with a PIN."><meta name="theme-color" content="#0C3B3B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -106,8 +107,8 @@ footer{padding:20px;font-size:13px;color:var(--faint);text-align:center}
 <footer>KartMeto · Built by Team NOVUS for hostels, PGs, and gated communities.</footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const APP_URL='#';$$('.app').forEach(a=>a.href=APP_URL);
-const root=document.documentElement;try{if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark'}catch(e){}
+const APP_URL='https://kartmeto.vercel.app';$$('.app').forEach(a=>a.href=APP_URL);
+const root=document.documentElement;
 $('#theme').onclick=()=>root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
 let snd=false,ac;$('#mute').onclick=function(){snd=!snd;this.setAttribute('aria-pressed',snd);this.setAttribute('aria-label',snd?'Sound is on, toggle sound':'Sound is off, toggle sound');this.style.color=snd?'var(--primary)':''};
 function beep(f=520,d=.07){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
