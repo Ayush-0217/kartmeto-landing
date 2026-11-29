@@ -88,7 +88,7 @@ html,body,*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!importa
 <div class="cta rv" style="--d:.24s"><a class="btn p app" href="#">Start a Hostel Pool</a><a class="btn g" href="#pool">Try the live pool</a></div>
 <small class="rv" style="--d:.3s">Works with Blinkit, Zepto, Swiggy Instamart, and Zomato.</small></header>
 <div class="media rv" id="pool"><div class="stage"><div class="pcard" id="pc">
-<div class="row"><div><b>Blinkit Pool #A991</b><div class="mut">Hosted by Ayush · Verified Host 100</div></div><span class="timer num" id="cd">19:49 left</span></div>
+<div class="row"><div><b>Blinkit Pool #A991</b><div class="mut">Hosted by Ayush · Verified Host (100 orders)</div></div><span class="timer num" id="cd">19:49 left</span></div>
 <div class="members" id="mem"><div class="mem"><span class="av">A</span><span style="flex:1">Ayush (Host)</span><span class="num">₹112</span></div><div class="mem"><span class="av" style="background:var(--fg-strong)">Y</span><span style="flex:1">You</span><span class="num">₹60</span></div></div>
 <div class="row mut"><span>Free delivery at ₹199</span><span class="num" id="tot">₹172 / ₹199</span></div><div class="bar"><i id="bar" style="width:86%"></i></div>
 <div class="row mut"><span>Your delivery share</span><s class="num">Solo: ₹48 + small-cart fee</s></div><div class="share num" id="sh">₹40</div>
@@ -96,10 +96,10 @@ html,body,*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!importa
 <div class="wrap stats">
 <div class="rv"><b class="num" data-f="40" data-t="0" data-p="₹">₹40</b><span>your delivery share once three mates join</span></div>
 <div class="rv" style="--d:.1s"><b class="num" data-f="5" data-t="1">1</b><span>rider at the gate instead of five</span></div>
-<div class="rv" style="--d:.2s"><b class="num" data-f="0" data-t="4">4</b><span>digits to open your packet</span></div></div>
+<div class="rv" style="--d:.2s"><b class="num" data-f="0" data-t="4">4</b><span>digits to claim your packet</span></div></div>
 <section class="how"><div class="wrap"><h2 class="rv">One floor. One cart. Twenty minutes.</h2>
 <div class="tabs"><div class="tl" id="tl">
-<button class="on"><h3>Open the window</h3><p>Pick a store, set 10, 20, or 30 minutes, and drop the invite into your hostel WhatsApp group.</p></button>
+<button class="on"><h3>Open the order window</h3><p>Pick a store, set 10, 20, or 30 minutes, and drop the invite into your hostel WhatsApp group.</p></button>
 <button><h3>Watch the fee shrink</h3><p>Mates add their own items. Everyone sees the delivery split drop as more rooms join.</p></button>
 <button><h3>Pay once, upfront</h3><p>Pay Items + Split to the host’s UPI with the pool code in the note. The host confirms before ordering.</p></button>
 <button><h3>Open with a PIN</h3><p>One rider reaches the gate. Each room gets its own 4-digit PIN. Try it on the right.</p></button></div>
@@ -132,7 +132,7 @@ let secs=1189;setInterval(()=>{secs=Math.max(0,secs-1);$('#cd').textContent=`${M
 /* tabs */
 const L=(a,b,c='')=>`<div class="ln"><span>${a}</span><span class="num" style="${c}">${b}</span></div>`;
 const T=[
-`<h4>Open the window</h4><div data-g>${['Blinkit','Zepto','Instamart','Zomato'].map((s,i)=>`<button class="chip${i?'':' on'}">${s}</button>`).join('')}</div><div data-g style="margin-top:8px">${['10 min','20 min','30 min'].map((s,i)=>`<button class="chip${i==1?' on':''}">${s}</button>`).join('')}</div><p class="mut" style="margin-top:14px">Invite goes to your hostel WhatsApp group. Pool code: a991c0</p>`,
+`<h4>Open the order window</h4><div data-g>${['Blinkit','Zepto','Instamart','Zomato'].map((s,i)=>`<button class="chip${i?'':' on'}">${s}</button>`).join('')}</div><div data-g style="margin-top:8px">${['10 min','20 min','30 min'].map((s,i)=>`<button class="chip${i==1?' on':''}">${s}</button>`).join('')}</div><p class="mut" style="margin-top:14px">Invite goes to your hostel WhatsApp group. Pool code: a991c0</p>`,
 `<h4>Delivery split</h4>${L('Ayush (Host)','₹40')}${L('+ Riya joins','₹20 each')}${L('+ Kabir joins','₹0 · Host Perk','color:var(--ok);font-weight:700')}<p class="mut" style="margin-top:14px">Free delivery unlocks at ₹199 of items.</p>`,
 `<h4>Pay the host on UPI</h4>${L('Riya · Maggi','₹40')}${L('Kabir · Cold Coffee','₹95')}${L('Payment note','KartMeto pool a991c0')}${L('Status','Payment confirmed','color:var(--ok);font-weight:700')}`,
 `<h4>Room 202 · 1 Packet · Maggie x1</h4><p class="mut">Enter the PIN <b class="num">7028</b>.</p><div class="pin" id="pin"><span></span><span></span><span></span><span></span></div><div class="keys" id="keys">${[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(k=>`<button data-k="${k}" aria-label="${k}">${k}</button>`).join('')}</div><p class="num" id="st" style="margin-top:14px;font-weight:600">Pending</p>`];
