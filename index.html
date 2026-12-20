@@ -12,7 +12,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Confetti for the "Everperfect" feel -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         :root {
@@ -108,16 +107,20 @@
         .stats b { display: block; font-size: clamp(40px, 8vw, 88px); color: var(--fg-strong); font-weight: 800; line-height: 1; }
         .stats span { display: block; margin-top: 14px; color: var(--muted); font-size: 15px; font-weight: 500; }
 
-        /* HOW IT WORKS */
+        /* HOW IT WORKS - REIMAGINED FOR MOBILE */
         .how { padding: 80px 0 100px; }
         .tabs { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; margin-top: 48px; }
+        .tl { display: flex; flex-direction: column; }
         .tl button { display: block; width: 100%; text-align: left; padding: 24px 0; border-top: 1px solid var(--border-strong); opacity: 0.5; transition: opacity 0.3s; }
         .tl button.on { opacity: 1; border-top-color: var(--primary); border-top-width: 2px; }
         .tl p { color: var(--muted); max-height: 0; overflow: hidden; opacity: 0; transition: all 0.4s var(--ease); }
         .tl button.on p { max-height: 120px; opacity: 1; margin-top: 10px; }
 
+        .panel-wrap { position: relative; }
         .panel { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-xl); padding: 32px; min-height: 440px; box-shadow: var(--shadow-card); transform: rotateY(-6deg) rotateX(2deg); transition: transform 0.6s var(--ease), opacity 0.3s; }
         .panel.sw { opacity: 0; transform: scale(0.96); }
+        .panel h4 { margin-bottom: 12px; font-size: 22px; }
+        .panel .desc { color: var(--muted); font-size: 15px; margin-bottom: 20px; display: none; }
 
         /* PIN KEYPAD */
         .pin { display: flex; gap: 10px; margin: 20px 0; justify-content: center; }
@@ -128,7 +131,7 @@
 
         /* FINAL */
         .final { background: var(--forest); color: #fff; border-radius: var(--r-xl); margin: 0 20px 20px; padding: 100px 24px; text-align: center; }
-        .final img { height: 44px; margin-bottom: 24px; }
+        .final img { height: 44px; margin-bottom: 24px; display: inline-block; }
         .final h2 { color: #fff; margin-bottom: 34px; }
         .final .btn { background: #fff; color: var(--forest); }
         .final .btn.o { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); box-shadow: none; }
@@ -141,8 +144,38 @@
 
         /* MOBILE FIXES */
         @media (max-width: 860px) {
-            .tabs { grid-template-columns: 1fr; gap: 24px; }
-            .panel { transform: none !important; min-height: 400px; padding: 24px; }
+            .tabs { grid-template-columns: 1fr; gap: 32px; }
+            .tl { 
+                flex-direction: row; 
+                overflow-x: auto; 
+                gap: 12px; 
+                padding-bottom: 12px; 
+                scrollbar-width: none; 
+                border-bottom: 1px solid var(--border);
+                margin-bottom: 10px;
+            }
+            .tl::-webkit-scrollbar { display: none; }
+            .tl button { 
+                flex: 0 0 auto; 
+                width: auto; 
+                padding: 10px 20px; 
+                border: 1px solid var(--border-strong); 
+                border-radius: var(--pill); 
+                opacity: 1;
+                background: var(--surface);
+                text-align: center;
+            }
+            .tl button.on { 
+                background: var(--primary); 
+                color: var(--on-primary); 
+                border-color: var(--primary); 
+            }
+            .tl h3 { font-size: 14px; font-weight: 700; }
+            .tl p { display: none; }
+            
+            .panel { transform: none !important; min-height: 420px; padding: 24px; }
+            .panel .desc { display: block; }
+            
             .stats { grid-template-columns: 1fr; gap: 48px; padding: 64px 0; }
             .hero { padding-top: 110px; }
             .hero h1 { font-size: 38px; }
@@ -231,10 +264,10 @@
             <h2>One floor. One cart. 20 minutes.</h2>
             <div class="tabs">
                 <div class="tl" id="tl">
-                    <button class="on"><h3>1. Open window</h3><p>Pick a store, set a timer, and drop the invite link in your hostel WhatsApp group.</p></button>
-                    <button><h3>2. Watch fee shrink</h3><p>As mates join, everyone sees the delivery split drop. Free delivery often unlocks!</p></button>
-                    <button><h3>3. Pay upfront</h3><p>Mates pay their share to the host via UPI. Host confirms and places the order.</p></button>
-                    <button><h3>4. Collect with PIN</h3><p>Rider arrives. Use your unique 4-digit PIN to claim your packet safely.</p></button>
+                    <button class="on"><h3>Open window</h3><p>Pick a store, set a timer, and drop the invite link in your hostel group.</p></button>
+                    <button><h3>Watch fee shrink</h3><p>As mates join, everyone sees the delivery split drop. Free delivery often unlocks!</p></button>
+                    <button><h3>Pay upfront</h3><p>Mates pay their share to the host via UPI. Host confirms and places the order.</p></button>
+                    <button><h3>Collect with PIN</h3><p>Rider arrives. Use your unique 4-digit PIN to claim your packet safely.</p></button>
                 </div>
                 <div class="panel-wrap">
                     <div class="panel" id="pn"></div>
@@ -246,7 +279,7 @@
             <img src="./logo-horizontal-dark.png" alt="KartMeto">
             <h2>Don’t order alone. Your mates are your backup.</h2>
             <div class="cta">
-                <a class="btn app" href="#">Open KartMeto</a>
+                <a class="btn p app" href="#">Open KartMeto</a>
                 <a class="btn o app" href="#">Start a Pool</a>
             </div>
         </section>
@@ -260,7 +293,14 @@
 
         // App Link Fix
         const APP_URL = 'https://kartmeto.vercel.app';
-        $$('.app').forEach(a => { a.href = APP_URL; a.target = "_blank"; });
+        $$('.app').forEach(a => { 
+            a.href = APP_URL; 
+            a.target = "_blank"; 
+            // Also ensure it works for button elements that aren't <a>
+            if(a.tagName === 'BUTTON') {
+                a.onclick = () => window.open(APP_URL, '_blank');
+            }
+        });
 
         // Theme
         $('#theme').onclick = () => {
@@ -318,25 +358,44 @@
             };
         });
 
-        // Tabs
-        const panels = [
-            `<h4>Choose Store</h4><div style="display:flex;gap:8px;margin:16px 0">${['Blinkit','Zepto','Zomato','Instamart'].map(s=>`<span style="padding:6px 12px;border:1px solid var(--border);border-radius:var(--pill);font-size:12px;font-weight:800">${s}</span>`).join('')}</div><p style="font-size:14px;color:var(--muted)">Share the link and let mates join the pool.</p>`,
-            `<h4>Dynamic Split</h4><div style="margin:16px 0;background:var(--surface-2);padding:16px;border-radius:var(--r-md);font-size:14.5px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Solo Fee</span><b>₹48</b></div><div style="display:flex;justify-content:space-between;color:var(--ok);font-weight:800"><span>Pooled Fee</span><b>₹0</b></div></div>`,
-            `<h4>Secure UPI</h4><p style="font-size:14px;color:var(--muted)">Payment is made directly to the host's UPI. Safe, instant, and transparent.</p>`,
-            `<h4>Safe Collection</h4><div class="pin" id="pin-demo"><span></span><span></span><span></span><span></span></div><div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(k=>`<button onclick="typePin('${k}')">${k}</button>`).join('')}</div><p id="st" style="text-align:center;margin-top:16px;font-weight:800;color:var(--muted)">PIN: 7028</p>`
+        // Tabs Content
+        const panelData = [
+            {
+                title: "Open window",
+                desc: "Pick a store, set a timer, and drop the invite link in your hostel WhatsApp group.",
+                html: `<h4>Choose Store</h4><div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap">${['Blinkit','Zepto','Zomato','Instamart'].map(s=>`<span style="padding:6px 12px;border:1px solid var(--border);border-radius:var(--pill);font-size:12px;font-weight:800">${s}</span>`).join('')}</div>`
+            },
+            {
+                title: "Watch fee shrink",
+                desc: "As mates join, everyone sees the delivery split drop. Free delivery often unlocks!",
+                html: `<h4>Dynamic Split</h4><div style="margin:16px 0;background:var(--surface-2);padding:16px;border-radius:var(--r-md);font-size:14.5px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Solo Fee</span><b>₹48</b></div><div style="display:flex;justify-content:space-between;color:var(--ok);font-weight:800"><span>Pooled Fee</span><b>₹0</b></div></div>`
+            },
+            {
+                title: "Pay upfront",
+                desc: "Mates pay their share to the host via UPI. Host confirms and places the order.",
+                html: `<h4>Secure UPI</h4><p style="font-size:14px;color:var(--muted)">Payment is made directly to the host's UPI. Safe, instant, and transparent.</p>`
+            },
+            {
+                title: "Collect with PIN",
+                desc: "Rider arrives. Use your unique 4-digit PIN to claim your packet safely.",
+                html: `<h4>Safe Collection</h4><div class="pin" id="pin-demo"><span></span><span></span><span></span><span></span></div><div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(k=>`<button onclick="typePin('${k}')">${k}</button>`).join('')}</div><p id="st" style="text-align:center;margin-top:16px;font-weight:800;color:var(--muted)">PIN: 7028</p>`
+            }
         ];
+
         let tab = 0, typed = '';
         function drawPanel() {
             const pn = $('#pn');
             pn.classList.add('sw');
             setTimeout(() => {
-                pn.innerHTML = panels[tab];
+                const data = panelData[tab];
+                pn.innerHTML = `<h4>${data.title}</h4><p class="desc">${data.desc}</p>${data.html}`;
                 pn.classList.remove('sw');
                 typed = '';
                 if(tab === 3) updatePin();
             }, 250);
             $$('#tl button').forEach((b, i) => b.classList.toggle('on', i === tab));
         }
+
         window.typePin = k => {
             if (typed.length < 4) typed += k;
             updatePin();
