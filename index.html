@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Confetti for the "Everperfect" feel -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         :root {
@@ -19,7 +20,7 @@
             --primary: #0F5C5C; --primary-hover: #0B4848; --primary-soft: rgba(15, 92, 92, .10);
             --forest: #0C3B3B; --accent: #F2A900; --accent-ink: #7A4F00; --accent-bg: rgba(242, 169, 0, .16);
             --accent-border: rgba(242, 169, 0, .5); --fg: #14201F; --fg-strong: #0A1413;
-            --soft: rgba(10, 20, 19, .85); --muted: rgba(10, 20, 19, .70); --faint: rgba(10, 20, 19, .45);
+            --soft: rgba(10, 20, 19, .82); --muted: rgba(10, 20, 19, .64); --faint: rgba(10, 20, 19, .44);
             --border: rgba(20, 32, 31, .10); --border-strong: rgba(20, 32, 31, .16);
             --on-primary: #fff; --ok: #15803D; --danger: #B42318;
             --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --pill: 999px;
@@ -34,134 +35,146 @@
             --soft: rgba(230, 238, 236, .84); --muted: rgba(230, 238, 236, .64); --faint: rgba(230, 238, 236, .44);
             --border: rgba(230, 238, 236, .10); --border-strong: rgba(230, 238, 236, .18);
             --on-primary: #06201D; --ok: #4ADE80; --danger: #F87171;
-            --shadow-card: 0 10px 30px rgba(0,0,0,0.4);
+            --shadow-card: 0 12px 32px rgba(0,0,0,0.45);
         }
 
-        * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
-        html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-        body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; overflow-x: hidden; background-image: radial-gradient(var(--border-strong) 1px, transparent 1px); background-size: 24px 24px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; scroll-padding-top: 70px; -webkit-text-size-adjust: 100%; }
+        body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; overflow-x: hidden; background-image: radial-gradient(var(--border-strong) 1px, transparent 1px); background-size: 22px 22px; }
         
-        button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+        button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; outline: none; }
         .num { font-variant-numeric: tabular-nums; }
-        .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; width: 100%; }
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; width: 100%; }
         
-        h1, h2 { letter-spacing: -.04em; line-height: 1.05; color: var(--fg-strong); font-weight: 800; text-wrap: balance; }
-        h1 { font-size: clamp(38px, 8vw, 84px); }
+        h1, h2 { letter-spacing: -.035em; line-height: 1.02; color: var(--fg-strong); font-weight: 800; text-wrap: balance; }
+        h1 { font-size: clamp(38px, 8vw, 88px); }
         h2 { font-size: clamp(32px, 6vw, 64px); }
         h3 { font-size: 20px; letter-spacing: -.01em; color: var(--fg-strong); }
         
-        .lead { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); max-width: 48ch; margin: 0 auto; }
+        .lead { font-size: clamp(16px, 2.2vw, 21px); color: var(--muted); max-width: 50ch; margin: 0 auto; }
         
-        nav { position: fixed; inset: 0 0 auto; z-index: 100; padding-top: env(safe-area-inset-top, 0px); background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-        nav .wrap { display: flex; align-items: center; gap: 10px; height: 64px; }
-        .brand { display: flex; color: var(--primary); text-decoration: none; align-items: center; }
-        .brand svg { height: 28px; }
+        nav { position: fixed; inset: 0 0 auto; z-index: 100; background: color-mix(in srgb, var(--bg) 75%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+        nav .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
+        
+        .brand { display: flex; align-items: center; text-decoration: none; color: var(--primary); }
+        .brand svg { height: 30px; }
+        .brand img { height: 30px; display: none; }
+        [data-theme="dark"] .brand svg { display: none; }
+        [data-theme="dark"] .brand img { display: block; }
+        
         .sp { margin-left: auto; }
         
-        .tbtn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-strong); display: grid; place-items: center; background: var(--surface); transition: 0.2s; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 54px; padding: 0 32px; border-radius: var(--pill); font-weight: 700; font-size: 16px; text-decoration: none; transition: 0.25s var(--ease); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .tbtn { width: 38px; height: 38px; border-radius: var(--pill); border: 1px solid var(--border-strong); display: grid; place-items: center; background: var(--surface); transition: transform 0.2s; }
+        .tbtn:active { transform: scale(0.92); }
+        
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 54px; padding: 0 28px; border-radius: var(--pill); font-weight: 700; font-size: 16px; text-decoration: none; transition: 0.2s var(--ease); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer; }
         .btn.p { background: var(--primary); color: var(--on-primary); }
-        .btn.g { color: var(--fg); border: 1px solid var(--border-strong); background: var(--surface); box-shadow: none; }
-        .btn:active { transform: scale(0.96); opacity: 0.9; }
+        .btn.p:hover { background: var(--primary-hover); transform: translateY(-1px); }
+        .btn.g { color: var(--fg); border: 1px solid var(--border-strong); box-shadow: none; background: var(--surface); }
+        .btn.g:hover { background: var(--surface-2); }
+        .btn:active { transform: scale(0.96) translateY(1px); box-shadow: none; }
 
         .hero { padding: 140px 0 60px; text-align: center; }
-        .hero h1 { margin: 24px auto; }
-        .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+        .hero h1 { max-width: 17ch; margin: 24px auto; }
+        .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
 
         .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--pill); background: var(--surface); border: 1px solid var(--border-strong); font-size: 13px; font-weight: 700; color: var(--soft); }
         .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); position: relative; }
-        .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--primary); animation: ping 1.5s infinite; }
-        @keyframes ping { to { transform: scale(3); opacity: 0; } }
+        .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--primary); animation: ping 1.6s infinite; }
+        @keyframes ping { to { transform: scale(3.2); opacity: 0; } }
 
-        /* LIVE DEMO SECTION */
-        .media { background: var(--forest); border-radius: var(--r-xl); margin: 0 16px; padding: clamp(24px, 5vw, 64px) 16px; position: relative; overflow: hidden; background-image: radial-gradient(rgba(255,255,255,0.06) 1.5px, transparent 1.5px); background-size: 24px 24px; }
+        /* LIVE POOL DEMO */
+        .media { background: var(--forest); border-radius: var(--r-xl); margin: 0 20px; padding: clamp(24px, 6vw, 72px) 20px; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px); background-size: 22px 22px; position: relative; overflow: hidden; }
         .stage { perspective: 1200px; max-width: 480px; margin: 0 auto; position: relative; z-index: 2; }
-        .pcard { background: var(--surface); border-radius: var(--r-xl); padding: 28px; box-shadow: 0 30px 60px rgba(0,0,0,0.3); transform-style: preserve-3d; transition: transform 0.1s linear; }
+        .pcard { background: var(--surface); border-radius: var(--r-xl); padding: 28px; box-shadow: 0 40px 80px rgba(0,0,0,.45); transform-style: preserve-3d; transition: transform 0.1s linear; }
         
-        .members { margin: 20px 0; display: flex; flex-direction: column; gap: 10px; min-height: 120px; }
-        .mem { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; animation: pop 0.4s var(--ease) both; }
-        @keyframes pop { from { opacity: 0; transform: scale(0.9) translateY(10px); } }
+        .members { margin: 18px 0; display: flex; flex-direction: column; gap: 8px; min-height: 120px; }
+        .mem { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; animation: pop .5s var(--ease) both; }
+        @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.95); } }
         .av { width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
 
-        .bar { height: 10px; border-radius: var(--pill); background: var(--surface-3); overflow: hidden; margin: 12px 0 20px; }
-        .bar i { display: block; height: 100%; width: 86%; background: var(--primary); border-radius: inherit; transition: width 1s var(--ease); }
+        .bar { height: 8px; border-radius: var(--pill); background: var(--surface-3); overflow: hidden; margin: 10px 0 18px; }
+        .bar i { display: block; height: 100%; width: 86%; background: var(--primary); border-radius: inherit; transition: width .8s var(--ease); }
 
-        .share { font-size: clamp(34px, 8vw, 48px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+        .share { font-size: clamp(34px, 10vw, 48px); font-weight: 800; letter-spacing: -.03em; line-height: 1; transition: color .3s; }
         .share small { display: block; font-size: 14px; font-weight: 600; margin-top: 4px; color: var(--ok); }
 
-        .add { width: 100%; padding: 14px; border: 1.5px dashed var(--border-strong); border-radius: var(--r-md); text-align: left; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; transition: 0.2s; }
+        .add { width: 100%; text-align: left; padding: 12px 14px; border-radius: var(--r-md); border: 1px dashed var(--border-strong); font-size: 13px; font-weight: 700; margin-bottom: 8px; transition: 0.2s; background: transparent; }
         .add:hover:not(:disabled) { border-style: solid; border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
-        .add:disabled { opacity: 0.4; cursor: default; }
+        .add:disabled { opacity: .4; cursor: default; }
 
-        /* STATS GRID */
-        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 80px 0 40px; text-align: center; }
-        .stats b { display: block; font-size: clamp(44px, 7vw, 88px); color: var(--fg-strong); font-weight: 800; line-height: 1; }
-        .stats span { display: block; margin-top: 12px; color: var(--muted); font-size: 15px; font-weight: 500; }
+        /* STATS */
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 96px 0 40px; text-align: center; }
+        .stats b { display: block; font-size: clamp(40px, 8vw, 88px); color: var(--fg-strong); font-weight: 800; line-height: 1; }
+        .stats span { display: block; margin-top: 14px; color: var(--muted); font-size: 15px; font-weight: 500; }
 
         /* HOW IT WORKS */
-        .how { padding: 64px 0 100px; }
-        .tabs { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; margin-top: 48px; }
-        .tl button { display: block; width: 100%; text-align: left; padding: 20px 0; border-top: 1px solid var(--border-strong); opacity: 0.5; transition: 0.3s; }
+        .how { padding: 80px 0 100px; }
+        .tabs { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; margin-top: 48px; }
+        .tl button { display: block; width: 100%; text-align: left; padding: 24px 0; border-top: 1px solid var(--border-strong); opacity: 0.5; transition: opacity 0.3s; }
         .tl button.on { opacity: 1; border-top-color: var(--primary); border-top-width: 2px; }
-        .tl p { color: var(--muted); max-height: 0; overflow: hidden; opacity: 0; transition: 0.4s var(--ease); }
-        .tl button.on p { max-height: 100px; opacity: 1; margin-top: 8px; }
+        .tl p { color: var(--muted); max-height: 0; overflow: hidden; opacity: 0; transition: all 0.4s var(--ease); }
+        .tl button.on p { max-height: 120px; opacity: 1; margin-top: 10px; }
 
-        .panel { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-xl); padding: 28px; min-height: 420px; box-shadow: var(--shadow-card); transform: rotateY(-6deg) rotateX(2deg); transition: transform 0.6s var(--ease), opacity 0.3s; }
+        .panel { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-xl); padding: 32px; min-height: 440px; box-shadow: var(--shadow-card); transform: rotateY(-6deg) rotateX(2deg); transition: transform 0.6s var(--ease), opacity 0.3s; }
         .panel.sw { opacity: 0; transform: scale(0.96); }
 
         /* PIN KEYPAD */
         .pin { display: flex; gap: 10px; margin: 20px 0; justify-content: center; }
-        .pin span { width: 50px; height: 60px; border-radius: var(--r-md); background: var(--surface-2); border: 2px solid var(--border-strong); display: grid; place-items: center; font-size: 24px; font-weight: 800; }
-        .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 280px; margin: 0 auto; }
-        .keys button { height: 50px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border-strong); font-size: 18px; font-weight: 800; box-shadow: 0 3px 0 var(--border-strong); }
-        .keys button:active { transform: translateY(3px); box-shadow: none; }
+        .pin span { width: 52px; height: 64px; border-radius: var(--r-md); background: var(--surface-2); border: 2px solid var(--border-strong); display: grid; place-items: center; font-size: 26px; font-weight: 800; }
+        .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; margin: 0 auto; }
+        .keys button { height: 54px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border-strong); font-size: 20px; font-weight: 800; box-shadow: 0 4px 0 var(--border-strong); }
+        .keys button:active { transform: translateY(4px); box-shadow: none; }
 
-        /* FINAL CTA */
-        .final { background: var(--forest); color: #fff; border-radius: var(--r-xl); margin: 0 16px 40px; padding: 80px 24px; text-align: center; }
-        .final h2 { color: #fff; margin-bottom: 32px; }
+        /* FINAL */
+        .final { background: var(--forest); color: #fff; border-radius: var(--r-xl); margin: 0 20px 20px; padding: 100px 24px; text-align: center; }
+        .final img { height: 44px; margin-bottom: 24px; }
+        .final h2 { color: #fff; margin-bottom: 34px; }
         .final .btn { background: #fff; color: var(--forest); }
-        .final .btn.o { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); box-shadow: none; }
+        .final .btn.o { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); box-shadow: none; }
 
-        footer { padding: 40px 20px; text-align: center; font-size: 13px; color: var(--faint); font-weight: 600; }
+        footer { padding: 40px 20px; text-align: center; font-size: 13px; color: var(--faint); font-weight: 600; border-top: 1px solid var(--border); }
 
-        /* BACKGROUND CANVAS */
+        /* BG */
         #bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
         main, footer, .final { position: relative; z-index: 1; }
 
-        /* MOBILE ALIGNMENT FIXES */
-        @media (max-width: 800px) {
+        /* MOBILE FIXES */
+        @media (max-width: 860px) {
             .tabs { grid-template-columns: 1fr; gap: 24px; }
-            .panel { transform: none !important; min-height: 380px; }
-            .stats { grid-template-columns: 1fr; gap: 40px; padding-top: 60px; }
+            .panel { transform: none !important; min-height: 400px; padding: 24px; }
+            .stats { grid-template-columns: 1fr; gap: 48px; padding: 64px 0; }
             .hero { padding-top: 110px; }
-            .btn { width: 100%; }
-            .cta { flex-direction: column; width: 100%; max-width: 320px; margin-left: auto; margin-right: auto; }
-            .brand svg { height: 24px; }
-            .nav .wrap { height: 56px; }
-            .media { padding: 24px 12px; }
-            .pcard { padding: 20px; }
+            .hero h1 { font-size: 38px; }
+            .btn { width: 100%; max-width: 320px; }
+            .cta { flex-direction: column; align-items: center; }
+            .media { margin: 0 12px; padding: 32px 12px; }
+            .pcard { padding: 24px 20px; }
+            .brand img, .brand svg { height: 26px; }
+            .final { margin: 0 12px 12px; padding: 80px 20px; }
         }
 
         .rv { opacity: 0; transform: translateY(20px); transition: 0.8s var(--ease); }
         .rv.in { opacity: 1; transform: none; }
         .shake { animation: shake 0.4s; }
-        @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        @keyframes shake { 20%, 80% { transform: translateX(-6px); } 40%, 60% { transform: translateX(6px); } }
     </style>
 </head>
-<body>
+<body id="top">
     <canvas id="bg" aria-hidden="true"></canvas>
 
     <nav>
         <div class="wrap">
             <a class="brand" href="#top">
-                <svg viewBox="0 0 300 52" fill="currentColor"><rect x="0" y="22" width="16" height="4" rx="2"/><rect x="3" y="14" width="12" height="4" rx="2" opacity=".7"/><rect x="6" y="30" width="10" height="4" rx="2" opacity=".5"/><path d="M20 6v30M20 22l16-16M26 18l12 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="44" r="3.5"/><circle cx="38" cy="44" r="3.5"/><text x="56" y="40" font-family="Inter,sans-serif" font-weight="800" font-size="40" letter-spacing="-1.5">KartMeto</text></svg>
+                <svg viewBox="0 0 300 52" fill="currentColor" role="img"><rect x="0" y="22" width="16" height="4" rx="2"/><rect x="3" y="14" width="12" height="4" rx="2" opacity=".7"/><rect x="6" y="30" width="10" height="4" rx="2" opacity=".5"/><path d="M20 6v30M20 22l16-16M26 18l12 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="44" r="3.5"/><circle cx="38" cy="44" r="3.5"/><text x="56" y="40" font-family="Inter,sans-serif" font-weight="800" font-size="40" letter-spacing="-1.5">KartMeto</text></svg>
+                <img src="./logo-horizontal-dark.png" alt="KartMeto">
             </a>
             <span class="sp"></span>
             <button class="tbtn" id="theme" aria-label="Toggle Theme"><svg style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
         </div>
     </nav>
 
-    <main id="top">
+    <main>
         <header class="hero wrap">
             <span class="pill rv"><i class="dot"></i>Hostel Block A · 2:14 AM</span>
             <h1 class="rv">Stop paying ₹40 delivery on a ₹40 craving.</h1>
@@ -178,10 +191,10 @@
                 <div class="pcard" id="pc">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px">
                         <div>
-                            <b style="font-size:16px">Blinkit Pool #A991</b>
+                            <b style="font-size:17px">Blinkit Pool #A991</b>
                             <div style="font-size:12px; color:var(--muted); margin-top:2px">Hosted by Ayush · Verified</div>
                         </div>
-                        <span class="timer num" style="background:var(--accent-bg); color:var(--accent-ink); padding:4px 10px; border-radius:var(--pill); font-weight:800; font-size:12px" id="cd">19:49 left</span>
+                        <span class="timer num" style="background:var(--accent-bg); color:var(--accent-ink); padding:4px 12px; border-radius:var(--pill); font-weight:800; font-size:12px" id="cd">19:49 left</span>
                     </div>
 
                     <div class="members" id="mem">
@@ -195,7 +208,7 @@
                     </div>
                     <div class="bar"><i id="bar"></i></div>
 
-                    <div style="margin-top:20px">
+                    <div style="margin-top:22px">
                         <div style="font-size:12px; color:var(--muted); margin-bottom:4px">Your delivery share</div>
                         <div class="share num" id="sh">₹40</div>
                     </div>
@@ -218,7 +231,7 @@
             <h2>One floor. One cart. 20 minutes.</h2>
             <div class="tabs">
                 <div class="tl" id="tl">
-                    <button class="on"><h3>1. Open window</h3><p>Pick a store, set a timer, and drop the invite link in your hostel group.</p></button>
+                    <button class="on"><h3>1. Open window</h3><p>Pick a store, set a timer, and drop the invite link in your hostel WhatsApp group.</p></button>
                     <button><h3>2. Watch fee shrink</h3><p>As mates join, everyone sees the delivery split drop. Free delivery often unlocks!</p></button>
                     <button><h3>3. Pay upfront</h3><p>Mates pay their share to the host via UPI. Host confirms and places the order.</p></button>
                     <button><h3>4. Collect with PIN</h3><p>Rider arrives. Use your unique 4-digit PIN to claim your packet safely.</p></button>
@@ -230,19 +243,24 @@
         </section>
 
         <section class="final rv">
-            <h2>Don’t order alone.</h2>
+            <img src="./logo-horizontal-dark.png" alt="KartMeto">
+            <h2>Don’t order alone. Your mates are your backup.</h2>
             <div class="cta">
-                <a class="btn p app" href="#">Open KartMeto</a>
+                <a class="btn app" href="#">Open KartMeto</a>
                 <a class="btn o app" href="#">Start a Pool</a>
             </div>
         </section>
     </main>
 
-    <footer>KartMeto · Hostels, PGs & Communities.</footer>
+    <footer>KartMeto · Built for hostels, PGs & gated communities.</footer>
 
     <script>
         const $ = s => document.querySelector(s);
         const $$ = s => [...document.querySelectorAll(s)];
+
+        // App Link Fix
+        const APP_URL = 'https://kartmeto.vercel.app';
+        $$('.app').forEach(a => { a.href = APP_URL; a.target = "_blank"; });
 
         // Theme
         $('#theme').onclick = () => {
@@ -257,7 +275,7 @@
         }, { threshold: 0.1 });
         $$('.rv').forEach(e => io.observe(e));
 
-        // 3D Tilt (Only for mouse)
+        // 3D Tilt
         const pc = $('#pc');
         let rx = 0, ry = 0, tx = 0, ty = 0;
         $('.media').onpointermove = e => {
@@ -283,7 +301,7 @@
                 b.disabled = true;
                 count++;
                 const m = mates[i];
-                $('#mem').insertAdjacentHTML('beforeend', `<div class="mem"><span class="av">${m.n[0]}</span><span style="flex:1">${m.n} · ${m.r}</span><b class="num">₹${m.v}</b></div>`);
+                $('#mem').insertAdjacentHTML('beforeend', `<div class="mem"><span class="av">${m.n[0]}</span><span style="flex:1">${m.n} · Room ${m.r}</span><b class="num">₹${m.v}</b></div>`);
                 const total = 172 + (count === 1 ? 40 : 135);
                 $('#tot').textContent = `₹${total} / ₹199`;
                 $('#bar').style.width = Math.min(100, (total/199)*100) + '%';
@@ -292,17 +310,20 @@
                     sh.innerHTML = '₹0<small>Free Delivery Unlocked! 🎉</small>';
                     sh.style.color = 'var(--ok)';
                     confetti({ particleCount: 100, spread: 70, origin: { y: 0.7 } });
-                } else sh.textContent = shares[count];
-                if (navigator.vibrate) navigator.vibrate(20);
+                    if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
+                } else {
+                    sh.textContent = shares[count];
+                    if (navigator.vibrate) navigator.vibrate(20);
+                }
             };
         });
 
         // Tabs
         const panels = [
-            `<h4>Choose Store</h4><div style="display:flex;gap:8px;margin:12px 0">${['Blinkit','Zepto','Zomato'].map(s=>`<span style="padding:6px 12px;border:1px solid var(--border);border-radius:var(--pill);font-size:12px;font-weight:700">${s}</span>`).join('')}</div><p style="font-size:14px;color:var(--muted)">Set a timer and share the pool link.</p>`,
-            `<h4>Dynamic Split</h4><div style="margin:16px 0;background:var(--surface-2);padding:16px;border-radius:var(--r-md);font-size:14px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Solo</span><b>₹48</b></div><div style="display:flex;justify-content:space-between;color:var(--ok);font-weight:700"><span>Pooled</span><b>₹0</b></div></div>`,
-            `<h4>UPI Payment</h4><p style="font-size:14px;color:var(--muted)">Host confirms payments before ordering. Secure and instant.</p>`,
-            `<h4>Safe Collection</h4><div class="pin" id="pin-demo"><span></span><span></span><span></span><span></span></div><div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(k=>`<button onclick="typePin('${k}')">${k}</button>`).join('')}</div><p id="st" style="text-align:center;margin-top:12px;font-weight:800;color:var(--muted)">Enter 7028</p>`
+            `<h4>Choose Store</h4><div style="display:flex;gap:8px;margin:16px 0">${['Blinkit','Zepto','Zomato','Instamart'].map(s=>`<span style="padding:6px 12px;border:1px solid var(--border);border-radius:var(--pill);font-size:12px;font-weight:800">${s}</span>`).join('')}</div><p style="font-size:14px;color:var(--muted)">Share the link and let mates join the pool.</p>`,
+            `<h4>Dynamic Split</h4><div style="margin:16px 0;background:var(--surface-2);padding:16px;border-radius:var(--r-md);font-size:14.5px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Solo Fee</span><b>₹48</b></div><div style="display:flex;justify-content:space-between;color:var(--ok);font-weight:800"><span>Pooled Fee</span><b>₹0</b></div></div>`,
+            `<h4>Secure UPI</h4><p style="font-size:14px;color:var(--muted)">Payment is made directly to the host's UPI. Safe, instant, and transparent.</p>`,
+            `<h4>Safe Collection</h4><div class="pin" id="pin-demo"><span></span><span></span><span></span><span></span></div><div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(k=>`<button onclick="typePin('${k}')">${k}</button>`).join('')}</div><p id="st" style="text-align:center;margin-top:16px;font-weight:800;color:var(--muted)">PIN: 7028</p>`
         ];
         let tab = 0, typed = '';
         function drawPanel() {
@@ -321,7 +342,7 @@
             updatePin();
             if (typed.length === 4) {
                 if (typed === '7028') {
-                    $('#st').textContent = '✅ Verified!'; $('#st').style.color = 'var(--ok)';
+                    $('#st').textContent = '✅ Success!'; $('#st').style.color = 'var(--ok)';
                     confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 } });
                     if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
                 } else {
@@ -335,7 +356,7 @@
         $$('#tl button').forEach((btn, i) => btn.onclick = () => { tab = i; drawPanel(); });
         drawPanel();
 
-        // 5-Rider Delivery Background (Restored & Improved)
+        // Background Animation
         (function() {
             const cv = $('#bg'), x = cv.getContext('2d');
             const sm = k => k*k*(3-2*k), lp = (a,b,k) => a+(b-a)*k;
@@ -343,8 +364,8 @@
             
             function size() {
                 W = cv.width = innerWidth; H = cv.height = innerHeight;
-                G = W < 800 ? {x: W*0.5, y: H*0.85} : {x: W*0.85, y: H*0.75};
-                B = Array.from({length: 40}, () => [Math.random()*W, Math.random()*H, 40+Math.random()*80, 30+Math.random()*60]);
+                G = W < 860 ? {x: W*0.5, y: H*0.88} : {x: W*0.85, y: H*0.75};
+                B = Array.from({length: 35}, () => [Math.random()*W, Math.random()*H, 50+Math.random()*100, 40+Math.random()*80]);
                 R = Array.from({length: 5}, (_, i) => ({sx: W*(0.1+i*0.2), sy: i%2?H+40:-40, o: i/5}));
             }
             
@@ -360,18 +381,15 @@
                 const ph = (ts/1000) % 12, k = ph < 4 ? 0 : ph < 6 ? sm((ph-4)/2) : ph < 10 ? 1 : 1 - sm((ph-10)/2);
                 const cl = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
                 
-                // Buildings
-                x.globalAlpha = 0.12; x.strokeStyle = cl;
+                x.globalAlpha = 0.1; x.strokeStyle = cl;
                 B.forEach(b => x.strokeRect(...b));
                 
-                // Paths
                 R.forEach(r => {
                     const sx = lp(r.sx, W*0.1, k), sy = lp(r.sy, -40, k);
-                    x.globalAlpha = 0.3; x.setLineDash([5, 8]);
+                    x.globalAlpha = 0.25; x.setLineDash([5, 8]);
                     x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx, G.y); x.lineTo(G.x, G.y); x.stroke();
                 });
                 
-                // Particles
                 x.setLineDash([]);
                 R.forEach(r => {
                     const t = (ts*0.0001 + r.o*(1-k)) % 1;
@@ -383,7 +401,6 @@
                     }
                 });
 
-                // Gate Box
                 x.globalAlpha = 1; x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
                 x.strokeStyle = cl; x.lineWidth = 2;
                 x.beginPath(); x.roundRect ? x.roundRect(G.x-15, G.y-15, 30, 30, 8) : x.rect(G.x-15, G.y-15, 30, 30);
@@ -394,7 +411,6 @@
             window.addEventListener('resize', size); size(); requestAnimationFrame(frame);
         })();
 
-        // Timer
         let s = 1189; setInterval(() => { s = Math.max(0, s-1); $('#cd').textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} left`; }, 1000);
     </script>
 </body>
