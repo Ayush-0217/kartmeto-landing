@@ -180,11 +180,15 @@ section.how{padding:48px 0 72px}
 .chip{display:inline-block;padding:7px 14px;border-radius:var(--pill);background:var(--surface-2);border:1px solid var(--border-strong);font-size:13px;font-weight:600;margin:0 6px 8px 0}
 .chip.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 .pin{display:flex;gap:10px;margin:14px 0}
-.pin span{width:48px;height:54px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border-strong);display:grid;place-items:center;font-size:22px;font-weight:700}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:260px}
-.keys button{height:46px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border-strong);font-size:17px;font-weight:600}
-.keys button:active{background:var(--primary-soft)}
-.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pin span{width:46px;height:52px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border-strong);display:grid;place-items:center;font-size:21px;font-weight:800;color:var(--fg-strong);transition:all .25s var(--ease)}
+.pin.done span{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.ho-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;margin-top:8px}
+.ho-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ho-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:var(--pill);background:var(--accent-bg);color:var(--accent-ink);border:1px solid var(--accent-border)}
+.ho-badge.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.ho-btn{width:100%;height:42px;border-radius:var(--pill);background:var(--primary);color:var(--on-primary);font-weight:600;font-size:14px;margin-top:14px;transition:background .2s}
+.ho-btn:hover{background:var(--primary-hover)}
+.ho-btn.done{background:var(--surface-3);color:var(--fg-strong)}
 
 /* Savings Calculator */
 .calc{padding:8px 0 56px}
@@ -234,8 +238,8 @@ footer{padding:18px 16px 28px;font-size:13px;color:var(--faint);text-align:cente
   .nav-links{display:none}
   .tabs{grid-template-columns:1fr;gap:16px}
   .tl{display:none}
-  .pswitch{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-  .pswitch button{flex:none;padding:9px 15px;border-radius:var(--pill);border:1px solid var(--border-strong);background:var(--surface);font-size:13px;font-weight:600;color:var(--muted)}
+  .pswitch{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .pswitch button{padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--border-strong);background:var(--surface);font-size:13px;font-weight:600;color:var(--muted);text-align:center}
   .pswitch button.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
   .panel{min-height:0;padding:20px}
 }
@@ -254,7 +258,6 @@ footer{padding:18px 16px 28px;font-size:13px;color:var(--faint);text-align:cente
   .ba-wrap{grid-template-columns:1fr;gap:6px}
   .ba-arrow{transform:rotate(90deg);margin:2px auto}
   .bento{grid-template-columns:1fr}
-  .keys{max-width:100%}
   .final{padding:40px 18px}
   .final .brandf{height:28px}
 }
@@ -354,17 +357,17 @@ footer{padding:18px 16px 28px;font-size:13px;color:var(--faint);text-align:cente
       </div>
 
       <div class="pswitch" id="psw">
-        <button class="on">Open window</button>
-        <button>Share items</button>
-        <button>Pay upfront</button>
-        <button>Collect PIN</button>
+        <button class="on">1. Open window</button>
+        <button>2. Share items</button>
+        <button>3. Pay upfront</button>
+        <button>4. Collect PIN</button>
       </div>
       <div class="tabs">
         <div class="tl" id="tl">
           <button class="on"><h3><em>1</em>Open the order window</h3><p>Pick a store, set 10, 20, or 30 minutes, and drop the invite into your hostel group chat.</p></button>
           <button><h3><em>2</em>Share items in 2 seconds</h3><p>Tap Share → KartMeto inside Blinkit or Zepto to auto-fetch item name and price. Watch the delivery split drop live.</p></button>
           <button><h3><em>3</em>Pay once, upfront</h3><p>Pay items plus split directly to the host's UPI. The host confirms before ordering.</p></button>
-          <button><h3><em>4</em>Open with a PIN</h3><p>One rider reaches the gate. Each room gets its own 4-digit PIN. Try it on the right.</p></button>
+          <button><h3><em>4</em>Collect with a 4-digit PIN</h3><p>One rider reaches the gate. Each room gets a unique 4-digit Handover PIN for clean packet distribution.</p></button>
         </div>
         <div class="panel" id="pn"></div>
       </div>
@@ -501,18 +504,18 @@ $('#demoReset').onclick=()=>{
 let secs=1189;
 setInterval(()=>{secs=Math.max(0,secs-1);$('#cd').textContent=`${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')} left`},1000);
 
-/* 4-Step Tabs + PIN Keypad */
+/* 4-Step Tabs + Smart Handover Preview */
 const L=(a,b,c='')=>`<div class="ln"><span>${a}</span><span class="num" style="${c}">${b}</span></div>`;
 const T=[
   `<h4>Open the order window</h4><div data-g>${['Blinkit','Zepto','Instamart','Zomato'].map((s,i)=>`<button class="chip${i?'':' on'}">${s}</button>`).join('')}</div><div data-g style="margin-top:8px">${['10 min','20 min','30 min'].map((s,i)=>`<button class="chip${i==1?' on':''}">${s}</button>`).join('')}</div><p class="mut" style="margin-top:14px">Invite goes to your hostel group chat. Pool code: a991c0</p>`,
   `<h4>Delivery split</h4>${L('Ayush (Host)','₹40')}${L('Rohan joins','₹20 each')}${L('Kabir joins','₹0 — free delivery','color:var(--ok);font-weight:700')}<p class="mut" style="margin-top:14px">Free delivery unlocks at ₹199 of items.</p>`,
-  `<h4>Pay the host on UPI</h4>${L('Rohan, Maggi','₹40')}${L('Kabir, Cold Coffee','₹95')}${L('Payment note','KartMeto pool a991c0')}${L('Status','Payment confirmed','color:var(--ok);font-weight:700')}`,
-  `<h4>Room 202, 1 packet, Maggi x1</h4><p class="mut">Enter the PIN shown to your room: <b class="num">7028</b>.</p><div class="pin" id="pin"><span></span><span></span><span></span><span></span></div><div class="keys" id="keys">${[1,2,3,4,5,6,7,8,9,'C',0,'Del'].map(k=>`<button data-k="${k}" aria-label="${k}">${k}</button>`).join('')}</div><p class="num" id="st" style="margin-top:14px;font-weight:600">Pending</p>`
+  `<h4>Pay the host on UPI</h4>${L('Rohan · Maggi x1','₹40')}${L('Kabir · Cold Coffee','₹95')}${L('UPI Note','KartMeto pool a991c0')}${L('Status','Payment confirmed','color:var(--ok);font-weight:700')}`,
+  `<h4>Smart Handover</h4><p class="mut">Verify the room's 4-digit PIN at the gate or door.</p><div class="ho-box"><div class="ho-top"><div><b>Room 202 · Rohan</b><div class="mut">1 Packet · Maggi x1 (₹40)</div></div><span class="ho-badge" id="hoBadge">Ready</span></div><div class="pin num" id="pin"><span>7</span><span>0</span><span>2</span><span>8</span></div><button type="button" class="ho-btn" id="hoVerify">Confirm PIN &amp; Handover</button></div>`
 ];
-let tab=0,pin='',lock=false;const pn=$('#pn');
+let tab=0,hoDone=false;const pn=$('#pn');
 function draw(){
   pn.classList.add('sw');
-  setTimeout(()=>{pn.innerHTML=T[tab];pn.classList.remove('sw');pin='';lock=false},160);
+  setTimeout(()=>{pn.innerHTML=T[tab];pn.classList.remove('sw');hoDone=false},160);
   $$('#tl button').forEach((b,i)=>b.classList.toggle('on',i===tab));
   $$('#psw button').forEach((b,i)=>b.classList.toggle('on',i===tab));
 }
@@ -520,28 +523,21 @@ $$('#tl button').forEach((b,i)=>b.onclick=()=>{if(i!==tab){tab=i;draw()}});
 $$('#psw button').forEach((b,i)=>b.onclick=()=>{if(i!==tab){tab=i;draw()}});
 pn.innerHTML=T[0];
 
-function show(){$$('#pin span').forEach((s,i)=>s.textContent=pin[i]?'•':'')}
-function press(k){
-  if(lock)return;
-  if(k==='C')pin='';else if(k==='Del')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
-  show();
-  if(pin.length===4){
-    if(pin==='7028'){
-      lock=true;burst();
-      $('#st').innerHTML='<span style="color:var(--ok)">Delivered — trust score +5</span>';
-      $$('#pin span').forEach(s=>s.style.borderColor='var(--ok)');
-      setTimeout(()=>{if(tab===3){pin='';lock=false;show();$('#st').textContent='Pending';$$('#pin span').forEach(s=>s.style.borderColor='')}},4000);
-    }else{
-      const p=$('#pin');p.classList.remove('shake');p.offsetWidth;p.classList.add('shake');
-      setTimeout(()=>{pin='';show()},400);
-    }
-  }
-}
 pn.addEventListener('click',e=>{
-  const k=e.target.closest('[data-k]');if(k)return press(k.dataset.k);
-  const c=e.target.closest('.chip');if(c){[...c.parentElement.children].forEach(x=>x.classList.toggle('on',x===c))}
+  const c=e.target.closest('.chip');
+  if(c){[...c.parentElement.children].forEach(x=>x.classList.toggle('on',x===c));return}
+  const hv=e.target.closest('#hoVerify');
+  if(hv){
+    hoDone=!hoDone;
+    $('#pin').classList.toggle('done',hoDone);
+    const badge=$('#hoBadge');
+    badge.classList.toggle('ok',hoDone);
+    badge.textContent=hoDone?'✓ Delivered':'Ready';
+    hv.classList.toggle('done',hoDone);
+    hv.textContent=hoDone?'✓ Handed over (+5 Trust)':'Confirm PIN & Handover';
+    if(hoDone)burst();
+  }
 });
-addEventListener('keydown',e=>{if(tab!==3)return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('Del')});
 
 /* Savings Calculator */
 (()=>{
