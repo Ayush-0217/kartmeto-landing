@@ -46,7 +46,7 @@
   }
 }
 
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:hidden}
 body{
   font-family:Inter,system-ui,-apple-system,sans-serif;
@@ -55,6 +55,7 @@ body{
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .num{font-variant-numeric:tabular-nums}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
